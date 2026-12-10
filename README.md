@@ -44,7 +44,7 @@ The kern has two pods: LibreChat, and the MongoDB that comes with the chart.
 ## What the kern gives
 
 - Login is only possible with the account of the organisation (OpenID Connect). LibreChat refuses local login, registration and password reset.
-- Only accounts with the role `govchat-user` get access. The role `govchat-admin` is the administrator.
+- Only accounts with the role `govchat-user` or `govchat-admin` get access. One of the two is enough. The role `govchat-admin` is the administrator.
 - Each conversation is deleted after 30 days.
 - A disclaimer is shown below the chat.
 - A fixed instruction gives a warning when a user enters personal data.
@@ -58,7 +58,7 @@ n8n or LiteLLM. These belong in the deploy repository or in an app.
 
 | Part | Where the version is set | Now |
 |---|---|---|
-| The kern | `version` in `kern.yaml`, and the tag of this repository | `0.2.0` |
+| The kern | `version` in `kern.yaml`, and the tag of this repository | `0.2.1` |
 | The LibreChat chart | `chartVersion` in `kern.yaml` | `3.2.1` |
 | The LibreChat image | Comes with the chart | `v0.8.9` |
 | MongoDB | Comes with the chart | `8.0.13` |
@@ -72,7 +72,7 @@ from [`swf-modulair-deploy-template`](https://github.com/GovChat-NL/swf-modulair
 In that repository, this command sets the version of the kern:
 
 ```sh
-./govchat kern set v0.2.0 --env acceptatie
+./govchat kern set v0.2.1 --env acceptatie
 ```
 
 The command copies `kern.yaml` and `values.yaml` into the deploy repository. Thus the

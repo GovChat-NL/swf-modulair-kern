@@ -1,6 +1,6 @@
 # What the kern is. The govchat command reads this file. It is the same for each organisation.
 name: kern
-version: 0.2.0
+version: 0.2.1
 contract: v2
 chart: oci://ghcr.io/librechat-ai/librechat-chart/librechat
 chartVersion: 3.2.1          # LibreChat v0.8.9

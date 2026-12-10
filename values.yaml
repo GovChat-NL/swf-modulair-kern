@@ -47,8 +47,8 @@ librechat:
     OPENID_BUTTON_LABEL: "Inloggen met Microsoft"
     OPENID_AUTO_REDIRECT: "true"
     OPENID_USE_END_SESSION_ENDPOINT: "true"
-    # Only accounts with the role govchat-user get in; govchat-admin is administrator.
-    OPENID_REQUIRED_ROLE: "govchat-user"
+    # Accounts with the role govchat-user or govchat-admin get in; govchat-admin is administrator.
+    OPENID_REQUIRED_ROLE: "govchat-user,govchat-admin"
     OPENID_REQUIRED_ROLE_TOKEN_KIND: "id"
     OPENID_REQUIRED_ROLE_PARAMETER_PATH: "roles"
     OPENID_ADMIN_ROLE: "govchat-admin"
