@@ -58,6 +58,8 @@ n8n or LiteLLM. These belong in the deploy repository or in an app.
 
 The kern has one model with the fixed name `govchat-standaard`. An organisation gives its
 own models and their parameters in the file `shared/models.yaml` of its deploy repository.
+A gateway such as LiteLLM is an app that the organisation can add. The models file is the
+same with and without a gateway.
 The `govchat` command then replaces the Azure part of `librechat.yaml` and makes one
 assistant for each model. Each assistant is a copy of the assistant of the kern. Thus the
 instruction and the safety settings stay the same for each organisation, and the kern
