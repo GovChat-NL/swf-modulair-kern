@@ -48,11 +48,25 @@ The kern has two pods: LibreChat, and the MongoDB that comes with the chart.
 - Each conversation is deleted after 30 days.
 - A disclaimer is shown below the chat.
 - A fixed instruction gives a warning when a user enters personal data.
-- One connection to a language model (Azure OpenAI). One fixed assistant.
+- One connection to a language model (Azure OpenAI). One fixed assistant with the instruction.
 - Off: uploads, search, agents, tools, memory, speech, shared links and the model selection.
 
 The kern does not contain the values of one organisation, the branding, a management tool,
 n8n or LiteLLM. These belong in the deploy repository or in an app.
+
+## The models of an organisation
+
+The kern has one model with the fixed name `govchat-standaard`. An organisation gives its
+own models and their parameters in the file `shared/models.yaml` of its deploy repository.
+The `govchat` command then replaces the Azure part of `librechat.yaml` and makes one
+assistant for each model. Each assistant is a copy of the assistant of the kern. Thus the
+instruction and the safety settings stay the same for each organisation, and the kern
+does not change. See the README of
+[`swf-modulair-deploy-template`](https://github.com/GovChat-NL/swf-modulair-deploy-template).
+
+With the fixed name, LibreChat cannot know which model is behind the deployment. Some
+models need a different request, for example `gpt-6.1-terra` with tools. Thus an
+organisation with such a model must use the models file.
 
 ## Versions
 
