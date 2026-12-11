@@ -66,7 +66,8 @@ does not change. See the README of
 [`swf-modulair-deploy-template`](https://github.com/GovChat-NL/swf-modulair-deploy-template).
 
 A gateway such as LiteLLM is an app that the organisation can add. The models file is the
-same with and without a gateway.
+same with and without a gateway. With a gateway, the chat connects to the gateway and not
+directly to Azure.
 
 With the fixed name, LibreChat cannot know which model is behind the deployment. Some
 models need a different request, for example `gpt-6.1-terra` with tools. Thus an
