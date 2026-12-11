@@ -17,8 +17,8 @@ It is the same for each organisation.
 
 > [!IMPORTANT]
 > **Start here: the deploy repository.**
-> You do not deploy from this repository. The deployment is done in the deploy repository
-> of your organisation. To install GovChat, or to test it on your computer, start with
+> You do not deploy from this repository. You deploy from the deploy repository of your
+> organisation. To install GovChat, or to test it on your computer, start with
 > [`swf-modulair-deploy-template`](https://github.com/GovChat-NL/swf-modulair-deploy-template)
 > and obey its README.
 
@@ -46,8 +46,8 @@ The kern has two pods: LibreChat, and the MongoDB that comes with the chart.
 
 - Login is only possible with the account of the organisation (OpenID Connect). LibreChat refuses local login, registration and password reset.
 - Only accounts with the role `govchat-user` or `govchat-admin` get access. One of the two is enough. The role `govchat-admin` is the administrator.
-- Each conversation is deleted after 30 days.
-- A disclaimer is shown below the chat.
+- LibreChat deletes each conversation after 30 days.
+- The chat shows a disclaimer below the conversation.
 - A fixed instruction gives a warning when a user enters personal data.
 - One connection to a language model (Azure OpenAI). One fixed assistant with the instruction.
 - Off: uploads, search, agents, tools, memory, speech, shared links and the model selection.
@@ -59,13 +59,14 @@ n8n or LiteLLM. These belong in the deploy repository or in an app.
 
 The kern has one model with the fixed name `govchat-standaard`. An organisation gives its
 own models and their parameters in the file `shared/models.yaml` of its deploy repository.
-A gateway such as LiteLLM is an app that the organisation can add. The models file is the
-same with and without a gateway.
 The `govchat` command then replaces the Azure part of `librechat.yaml` and makes one
 assistant for each model. Each assistant is a copy of the assistant of the kern. Thus the
 instruction and the safety settings stay the same for each organisation, and the kern
 does not change. See the README of
 [`swf-modulair-deploy-template`](https://github.com/GovChat-NL/swf-modulair-deploy-template).
+
+A gateway such as LiteLLM is an app that the organisation can add. The models file is the
+same with and without a gateway.
 
 With the fixed name, LibreChat cannot know which model is behind the deployment. Some
 models need a different request, for example `gpt-6.1-terra` with tools. Thus an
